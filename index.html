@@ -104,6 +104,7 @@ ul.clean{margin:0;padding-left:1.1em;display:grid;gap:6px}
 .myth.new{border-color:var(--accent)}
 .slide.build{transition:none;transform:none}
 .slide.build>:first-child{margin-top:9vh}
+.slide.build.mitos>:first-child{margin-top:19vh}
 .myth .ans b{color:var(--accent)}
 /* evaluación */
 .evalwrap{display:flex;align-items:center;gap:clamp(24px,5vw,80px);flex-wrap:wrap}
@@ -287,31 +288,31 @@ ul.clean{margin:0;padding-left:1.1em;display:grid;gap:6px}
   </div>
 </section>
 
-<section class="slide build" data-title="Mito o realidad">
+<section class="slide build mitos" data-title="Mito o realidad">
   <span class="tag">Concepciones alternativas</span>
   <h2>¿Mito o realidad?</h2>
   <div class="myths" data-open="0"></div>
 </section>
 
-<section class="slide build" data-title="Mito o realidad">
+<section class="slide build mitos" data-title="Mito o realidad">
   <span class="tag">Concepciones alternativas</span>
   <h2>¿Mito o realidad?</h2>
   <div class="myths" data-open="1"></div>
 </section>
 
-<section class="slide build" data-title="Mito o realidad">
+<section class="slide build mitos" data-title="Mito o realidad">
   <span class="tag">Concepciones alternativas</span>
   <h2>¿Mito o realidad?</h2>
   <div class="myths" data-open="2"></div>
 </section>
 
-<section class="slide build" data-title="Mito o realidad">
+<section class="slide build mitos" data-title="Mito o realidad">
   <span class="tag">Concepciones alternativas</span>
   <h2>¿Mito o realidad?</h2>
   <div class="myths" data-open="3"></div>
 </section>
 
-<section class="slide build" data-title="Mito o realidad">
+<section class="slide build mitos" data-title="Mito o realidad">
   <span class="tag">Concepciones alternativas</span>
   <h2>¿Mito o realidad?</h2>
   <div class="myths" data-open="4"></div>
@@ -380,7 +381,7 @@ const M=[["Biodiversidad son los animales grandes y llamativos.","Mito","En la p
 ["Cuantas más especies, mejor, aunque vengan de fuera.","Mito","Las especies exóticas invasoras desplazan a las autóctonas y reducen la biodiversidad nativa."],
 ["Pisar el suelo no le hace nada.","Mito","El pisoteo compacta el suelo: infiltra peor el agua, crecen menos plantas y aumenta la erosión."],
 ["Si dos cosas cambian a la vez, una causa la otra.","Mito","Correlación no implica causalidad: la sombra o la humedad también cambian entre zonas."]];
-document.querySelectorAll(".myths").forEach(mc=>{const k=+mc.dataset.open;M.forEach((m,i)=>{const o=i<k;const d=document.createElement("div");d.className="myth"+(o&&i===k-1?" new":"");d.innerHTML=`<div class="mh"><span>“${m[0]}”</span><span aria-hidden="true">${o?"−":"+"}</span></div>`+(o?`<div class="ans"><b>${m[1]}.</b><span>${m[2]}</span></div>`:"");mc.appendChild(d)})});
+document.querySelectorAll(".myths").forEach(mc=>{const k=+mc.dataset.open;M.forEach((m,i)=>{const o=i===k-1;const d=document.createElement("div");d.className="myth"+(o?" new":"");d.innerHTML=`<div class="mh"><span>“${m[0]}”</span><span aria-hidden="true">${o?"−":"+"}</span></div>`+(o?`<div class="ans"><b>${m[1]}.</b><span>${m[2]}</span></div>`:"");mc.appendChild(d)})});
 </script>
 </body>
 </html>
