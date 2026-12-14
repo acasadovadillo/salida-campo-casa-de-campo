@@ -10,13 +10,14 @@
 :root{
   --bg:#F2F6F1; --paper:#FFFFFF; --fg:#17241C; --muted:#56675C; --line:#D3DDD5;
   --accent:#2F6B4F; --accent-soft:#E2EEE6; --inv:#B5462F; --inv-soft:#F7E3DD; --mid:#8A6A1F; --mid-soft:#F4ECD6;
+  --p1:#2F6B4F; --p2:#7FB397; --p3:#B5462F; --p4:#C9A44A; --p5:#8A6A1F;
   --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
   --body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root{
   --bg:#0F1713; --paper:#16211B; --fg:#E4EDE6; --muted:#9DB0A3; --line:#2B3A31;
-  --accent:#7CC59F; --accent-soft:#1E3328; --inv:#E8836A; --inv-soft:#3A221C; --mid:#D9B45E; --mid-soft:#332B17; color-scheme:dark}}
+  --accent:#7CC59F; --accent-soft:#1E3328; --inv:#E8836A; --inv-soft:#3A221C; --mid:#D9B45E; --mid-soft:#332B17; --p1:#7CC59F; --p2:#3F7D5C; --p3:#E8836A; --p4:#D9B45E; --p5:#9C7A2E; color-scheme:dark}}
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:clamp(15px,1.55vw,32px);line-height:1.5;overflow:hidden}
@@ -35,7 +36,7 @@ p{margin:0}
 .slide.prev{transform:translateX(-24px)}
 @media (prefers-reduced-motion:reduce){.slide{transition:none;transform:none}}
 .lead{font-size:1.2em;color:var(--muted);max-width:62ch}
-.zbtn:focus-visible,.cell:focus-visible,.myth button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.zbtn:focus-visible,.cell:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .note{font-size:.78rem;color:var(--muted)}
 /* portada */
 
@@ -99,14 +100,18 @@ ul.clean{margin:0;padding-left:1.1em;display:grid;gap:6px}
 .myth{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .myth button{font:inherit;color:var(--fg);background:none;border:0;width:100%;text-align:left;cursor:pointer;padding:12px 18px;display:flex;justify-content:space-between;gap:12px;font-weight:600}
 .myth .ans{padding:0 18px 14px;display:grid;gap:4px;font-size:.92em}
+.myth .mh{padding:12px 18px;display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.myth.new{border-color:var(--accent)}
+.slide.build{transition:none;transform:none}
+.slide.build>:first-child{margin-top:9vh}
 .myth .ans b{color:var(--accent)}
 /* evaluación */
-.bars{display:grid;gap:14px;max-width:1100px}
-.barr{display:grid;grid-template-columns:minmax(190px,14em) 1fr 4em;gap:12px;align-items:center}
-.barr .t{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
-.barr .t i{display:block;height:100%;background:var(--accent)}
-.barr span:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums}
-@media (max-width:560px){.barr{grid-template-columns:120px 1fr 44px}}
+.evalwrap{display:flex;align-items:center;gap:clamp(24px,5vw,80px);flex-wrap:wrap}
+.pie{width:min(46vh,34vw);aspect-ratio:1;max-width:100%;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 4px var(--bg) inset}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:14px;min-width:0}
+.legend li{display:grid;grid-template-columns:1.1em 1fr auto;gap:14px;align-items:center;font-size:1.1em}
+.legend i{width:1.1em;height:1.1em;border-radius:4px;display:block}
+.legend b{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:500;padding-left:1.5em}
 .seq{counter-reset:s}
 .credit{font-size:.75em;color:var(--muted);max-width:90ch}
 </style>
@@ -240,21 +245,42 @@ ul.clean{margin:0;padding-left:1.1em;display:grid;gap:6px}
   </div>
 </section>
 
-<section class="slide" data-title="Mito o realidad">
+<section class="slide build" data-title="Mito o realidad">
   <span class="tag">Concepciones alternativas</span>
   <h2>¿Mito o realidad?</h2>
-  <div class="myths" id="myths"></div>
+  <div class="myths" data-open="0"></div>
+</section>
+
+<section class="slide build" data-title="Mito o realidad">
+  <span class="tag">Concepciones alternativas</span>
+  <h2>¿Mito o realidad?</h2>
+  <div class="myths" data-open="1"></div>
+</section>
+
+<section class="slide build" data-title="Mito o realidad">
+  <span class="tag">Concepciones alternativas</span>
+  <h2>¿Mito o realidad?</h2>
+  <div class="myths" data-open="2"></div>
+</section>
+
+<section class="slide build" data-title="Mito o realidad">
+  <span class="tag">Concepciones alternativas</span>
+  <h2>¿Mito o realidad?</h2>
+  <div class="myths" data-open="3"></div>
+</section>
+
+<section class="slide build" data-title="Mito o realidad">
+  <span class="tag">Concepciones alternativas</span>
+  <h2>¿Mito o realidad?</h2>
+  <div class="myths" data-open="4"></div>
 </section>
 
 <section class="slide" data-title="Evaluación">
   <span class="tag">Evaluación</span>
   <h2>Qué cuenta y cuánto</h2>
-  <div class="bars">
-    <div class="barr"><span>Informe de impacto</span><span class="t"><i style="width:100%"></i></span><span>40 %</span></div>
-    <div class="barr"><span>Cuaderno de campo</span><span class="t"><i style="width:75%"></i></span><span>30 %</span></div>
-    <div class="barr"><span>Exposición oral</span><span class="t"><i style="width:25%"></i></span><span>10 %</span></div>
-    <div class="barr"><span>Observación docente</span><span class="t"><i style="width:25%"></i></span><span>10 %</span></div>
-    <div class="barr"><span>Auto y coevaluación</span><span class="t"><i style="width:25%"></i></span><span>10 %</span></div>
+  <div class="evalwrap">
+    <div class="pie" role="img" aria-label="Gráfico de sectores: informe de impacto 40 %, cuaderno de campo 30 %, exposición oral 10 %, observación docente 10 %, autoevaluación y coevaluación 10 %" style="background:conic-gradient(var(--p1) 0% 40%, var(--p2) 40% 70%, var(--p3) 70% 80%, var(--p4) 80% 90%, var(--p5) 90% 100%)"></div>
+    <ul class="legend"><li><i style="background:var(--p1)"></i><span>Informe de impacto</span><b>40 %</b></li><li><i style="background:var(--p2)"></i><span>Cuaderno de campo</span><b>30 %</b></li><li><i style="background:var(--p3)"></i><span>Exposición oral</span><b>10 %</b></li><li><i style="background:var(--p4)"></i><span>Observación docente</span><b>10 %</b></li><li><i style="background:var(--p5)"></i><span>Auto y coevaluación</span><b>10 %</b></li></ul>
   </div>
   <p class="lead" style="font-size:1em">Con rúbricas para el informe y el cuaderno de campo.</p>
 </section>
@@ -263,7 +289,7 @@ ul.clean{margin:0;padding-left:1.1em;display:grid;gap:6px}
   <span class="tag">Que nadie se quede fuera</span>
   <h2>Inclusión, seguridad y plan B</h2>
   <div class="three">
-    <div class="box"><h3>Diseño Universal</h3><p>Fichas con pictogramas, roles adaptados y recorrido accesible. Quien no oye bien hace las aves con prismáticos; quien no ve bien protagoniza la escucha.</p></div>
+    <div class="box"><h3>DUA</h3><p>Fichas con pictogramas, roles adaptados y recorrido accesible. Quien no oye bien hace las aves con prismáticos; quien no ve bien protagoniza la escucha.</p></div>
     <div class="box"><h3>Seguridad</h3><p>Recuento en cada traslado, punto de reunión fijo en cada zona, nada de acercarse a la orilla del Lago ni tocar procesionaria.</p></div>
     <div class="box"><h3>Plan B</h3><p>Con lluvia ligera se acorta la zona B. Con lluvia fuerte, fecha de reserva y, mientras, datos de iNaturalist.</p></div>
   </div>
@@ -310,8 +336,7 @@ const M=[["Biodiversidad son los animales grandes y llamativos.","Mito","En la p
 ["Cuantas más especies, mejor, aunque vengan de fuera.","Mito","Las especies exóticas invasoras desplazan a las autóctonas y reducen la biodiversidad nativa."],
 ["Pisar el suelo no le hace nada.","Mito","El pisoteo compacta el suelo: infiltra peor el agua, crecen menos plantas y aumenta la erosión."],
 ["Si dos cosas cambian a la vez, una causa la otra.","Mito","Correlación no implica causalidad: la sombra o la humedad también cambian entre zonas."]];
-const mc=document.getElementById("myths");
-M.forEach((m,i)=>{const d=document.createElement("div");d.className="myth";d.innerHTML=`<button type="button" aria-expanded="false" aria-controls="m${i}"><span>“${m[0]}”</span><span aria-hidden="true">+</span></button><div class="ans" id="m${i}" hidden><b>${m[1]}.</b><span>${m[2]}</span></div>`;const bt=d.querySelector("button"),a=d.querySelector(".ans");bt.addEventListener("click",()=>{const o=a.hidden;a.hidden=!o;bt.setAttribute("aria-expanded",o?"true":"false");bt.lastElementChild.textContent=o?"−":"+"});mc.appendChild(d)});
+document.querySelectorAll(".myths").forEach(mc=>{const k=+mc.dataset.open;M.forEach((m,i)=>{const o=i<k;const d=document.createElement("div");d.className="myth"+(o&&i===k-1?" new":"");d.innerHTML=`<div class="mh"><span>“${m[0]}”</span><span aria-hidden="true">${o?"−":"+"}</span></div>`+(o?`<div class="ans"><b>${m[1]}.</b><span>${m[2]}</span></div>`:"");mc.appendChild(d)})});
 </script>
 </body>
 </html>
