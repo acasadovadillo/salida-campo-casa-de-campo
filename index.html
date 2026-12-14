@@ -181,7 +181,7 @@ ul.clean{margin:0;padding-left:1.1em;display:grid;gap:6px}
   <h2>Una mañana en la Casa de Campo</h2>
   <div class="chips"><span class="chip">4.º ESO · unos 28 alumnos</span><span class="chip">2 docentes (3 si hay alumnado con apoyo)</span><span class="chip">8:30–14:00 · primavera</span><span class="chip">Metro L10 · Lago</span><span class="chip">6 sesiones</span></div>
   <div class="three">
-    <div class="box"><h3>¿Por qué la Casa de Campo?</h3><p>En un mismo parque hay un gradiente claro de presión humana: el Lago, las praderas y el interior del encinar.</p></div>
+    <div class="box"><h3>¿Por qué la Casa de Campo?</h3><p>En un mismo parque hay un gradiente claro de presión humana: la pradera del Lago, el pinar y el interior del encinar.</p></div>
     <div class="box"><h3>¿Por qué ahí y no en el patio?</h3><p>Las especies invasoras y el pisoteo del suelo no se pueden observar en el centro.</p></div>
     <div class="box"><h3>¿Por qué no es una excursión?</h3><p>Es un proyecto científico: pregunta, hipótesis, datos propios y una conclusión que se defiende.</p></div>
   </div>
@@ -208,7 +208,7 @@ ul.clean{margin:0;padding-left:1.1em;display:grid;gap:6px}
 <section class="slide build" data-title="Recorrido">
   <span class="tag">El recorrido</span>
   <h2>Tres zonas, un gradiente</h2>
-  <div class="zones"><div class="zbtn zA" aria-selected="true"><b>A · Lago</b><span>9:30 · presión alta</span></div><div class="zbtn zB" aria-selected="false"><b>B · Pradera o pinar</b><span>11:10 · presión media</span></div><div class="zbtn zC" aria-selected="false"><b>C · Encinar</b><span>12:10 · referencia</span></div></div>
+  <div class="zones"><div class="zbtn zA" aria-selected="true"><b>A · Lago</b><span>9:30 · presión alta</span></div><div class="zbtn zB" aria-selected="false"><b>B · Pinar</b><span>11:10 · presión media</span></div><div class="zbtn zC" aria-selected="false"><b>C · Encinar</b><span>12:10 · referencia</span></div></div>
   <div class="zpanel zA" data-z="A"></div>
   <p class="note">Tiempos orientativos: se cronometran en la visita previa del profesorado.</p>
 </section>
@@ -216,7 +216,7 @@ ul.clean{margin:0;padding-left:1.1em;display:grid;gap:6px}
 <section class="slide build" data-title="Recorrido">
   <span class="tag">El recorrido</span>
   <h2>Tres zonas, un gradiente</h2>
-  <div class="zones"><div class="zbtn zA" aria-selected="false"><b>A · Lago</b><span>9:30 · presión alta</span></div><div class="zbtn zB" aria-selected="true"><b>B · Pradera o pinar</b><span>11:10 · presión media</span></div><div class="zbtn zC" aria-selected="false"><b>C · Encinar</b><span>12:10 · referencia</span></div></div>
+  <div class="zones"><div class="zbtn zA" aria-selected="false"><b>A · Lago</b><span>9:30 · presión alta</span></div><div class="zbtn zB" aria-selected="true"><b>B · Pinar</b><span>11:10 · presión media</span></div><div class="zbtn zC" aria-selected="false"><b>C · Encinar</b><span>12:10 · referencia</span></div></div>
   <div class="zpanel zB" data-z="B"></div>
   <p class="note">Tiempos orientativos: se cronometran en la visita previa del profesorado.</p>
 </section>
@@ -224,7 +224,7 @@ ul.clean{margin:0;padding-left:1.1em;display:grid;gap:6px}
 <section class="slide build" data-title="Recorrido">
   <span class="tag">El recorrido</span>
   <h2>Tres zonas, un gradiente</h2>
-  <div class="zones"><div class="zbtn zA" aria-selected="false"><b>A · Lago</b><span>9:30 · presión alta</span></div><div class="zbtn zB" aria-selected="false"><b>B · Pradera o pinar</b><span>11:10 · presión media</span></div><div class="zbtn zC" aria-selected="true"><b>C · Encinar</b><span>12:10 · referencia</span></div></div>
+  <div class="zones"><div class="zbtn zA" aria-selected="false"><b>A · Lago</b><span>9:30 · presión alta</span></div><div class="zbtn zB" aria-selected="false"><b>B · Pinar</b><span>11:10 · presión media</span></div><div class="zbtn zC" aria-selected="true"><b>C · Encinar</b><span>12:10 · referencia</span></div></div>
   <div class="zpanel zC" data-z="C"></div>
   <p class="note">Tiempos orientativos: se cronometran en la visita previa del profesorado.</p>
 </section>
@@ -345,7 +345,7 @@ document.addEventListener("dblclick",e=>{if(e.target.closest&&e.target.closest("
 const fs=d.fullscreenElement||d.webkitFullscreenElement;try{if(!fs){const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(()=>{})}else{const r=(d.exitFullscreen||d.webkitExitFullscreen).call(d);if(r&&r.catch)r.catch(()=>{})}}catch(_){}});
 
 const Z={A:{t:"Zona A · Entorno del Lago",p:85,d:"Césped, merenderos y mucho tránsito de personas, perros y bicicletas. Agua con aves ornamentales e invasoras.",l:["Toma de datos del gradiente con todas las técnicas.","Estación de invasoras: nidos de cotorra argentina, galápagos de Florida y gansos del Nilo."]},
-B:{t:"Zona B · Pradera o pinar",p:50,d:"Uso recreativo moderado, caminos marcados y vegetación parcialmente alterada. Aquí se almuerza.",l:["Toma de datos del gradiente con las mismas técnicas.","Observación libre de aves durante el traslado."]},
+B:{t:"Zona B · Pinar",p:50,d:"Uso recreativo moderado, caminos marcados y vegetación parcialmente alterada. Aquí se almuerza.",l:["Toma de datos del gradiente con las mismas técnicas.","Observación libre de aves durante el traslado."]},
 C:{t:"Zona C · Interior del encinar",p:15,d:"Encinar mediterráneo con matorral y poco tránsito. Es la zona de referencia.",l:["Toma de datos del gradiente y escucha de aves."]}};
 document.querySelectorAll(".zpanel[data-z]").forEach(panel=>{const d=Z[panel.dataset.z];
 panel.innerHTML=`<h3>${d.t}</h3><div class="pres"><span>Presión humana</span><span class="meter"><i style="width:${d.p}%"></i></span></div><p>${d.d}</p><ul class="clean">${d.l.map(x=>`<li>${x}</li>`).join("")}</ul>`});
