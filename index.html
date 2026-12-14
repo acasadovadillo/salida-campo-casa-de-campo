@@ -272,18 +272,12 @@ ul.clean{margin:0;padding-left:1.1em;display:grid;gap:6px}
   <p class="lead">Un suelo pisoteado infiltra peor el agua, que corre por la superficie y arrastra más suelo. En la sesión 4 lo convierten en un mapa de riesgos del parque.</p>
 </section>
 
-<section class="slide" data-title="Red trófica">
-  <span class="tag">Cierre en el encinar</span>
-  <p class="big">Un ovillo de lana, una especie por alumno y una pregunta: <em>¿qué pasa si suelto este hilo?</em></p>
-  <p class="lead">Cada alumno es una especie que ha visto esa mañana. Se unen con el ovillo según quién se come a quién. Luego se elimina una especie y se introduce la cotorra argentina, y toda la red se mueve.</p>
-</section>
-
 <section class="slide" data-title="Secuencia">
   <span class="tag">La secuencia completa</span>
   <h2>Antes, durante y después</h2>
   <div class="three">
     <div class="box"><h3>Antes · 2 sesiones</h3><ul class="clean"><li>Ideas previas y caso de la cotorra</li><li>Hipótesis y variables por equipos</li><li>Ensayo de técnicas en el patio</li></ul></div>
-    <div class="box hi"><h3>Durante · la salida</h3><ul class="clean"><li>Toma de datos en las tres zonas</li><li>Invasoras y erosión</li><li>Red trófica de cierre</li></ul></div>
+    <div class="box hi"><h3>Durante · la salida</h3><ul class="clean"><li>Toma de datos en las tres zonas</li><li>Invasoras y erosión</li></ul></div>
     <div class="box"><h3>Después · 3 sesiones</h3><ul class="clean"><li>Gráficas con los datos de la clase</li><li>¿Correlación o causa? Mapa de riesgos</li><li>Informe y propuesta al Ayuntamiento</li></ul></div>
   </div>
 </section>
@@ -365,7 +359,7 @@ const fs=d.fullscreenElement||d.webkitFullscreenElement;try{if(!fs){const r=(el.
 
 const Z={A:{t:"Zona A · Entorno del Lago",p:85,d:"Césped, merenderos y mucho tránsito de personas, perros y bicicletas. Agua con aves ornamentales e invasoras.",l:["Toma de datos del gradiente con todas las técnicas.","Estación de invasoras: nidos de cotorra argentina, galápagos de Florida y gansos del Nilo.","Estación de erosión: regueros en la senda frente a una ladera con vegetación."]},
 B:{t:"Zona B · Pradera o pinar",p:50,d:"Uso recreativo moderado, caminos marcados y vegetación parcialmente alterada. Aquí se almuerza.",l:["Toma de datos del gradiente con las mismas técnicas.","Observación libre de aves durante el traslado."]},
-C:{t:"Zona C · Interior del encinar",p:15,d:"Encinar mediterráneo con matorral y poco tránsito. Es la zona de referencia.",l:["Toma de datos del gradiente y escucha de aves.","Erosión y lectura del paisaje con croquis.","Cierre con la red trófica de lana."]}};
+C:{t:"Zona C · Interior del encinar",p:15,d:"Encinar mediterráneo con matorral y poco tránsito. Es la zona de referencia.",l:["Toma de datos del gradiente y escucha de aves.","Erosión y lectura del paisaje con croquis."]}};
 document.querySelectorAll(".zpanel[data-z]").forEach(panel=>{const d=Z[panel.dataset.z];
 panel.innerHTML=`<h3>${d.t}</h3><div class="pres"><span>Presión humana</span><span class="meter"><i style="width:${d.p}%"></i></span></div><p>${d.d}</p><ul class="clean">${d.l.map(x=>`<li>${x}</li>`).join("")}</ul>`});
 
