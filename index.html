@@ -286,6 +286,10 @@ if(["ArrowRight","PageDown"," "].includes(k)){e.preventDefault();go(cur+1)}else 
 let tx=null;document.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});document.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));tx=null});
 function fromHash(){const m=/^#d(\d+)$/.exec(location.hash);go(m?parseInt(m[1])-1:0,false)}window.addEventListener("hashchange",fromHash);fromHash();
 
+// Doble clic en cualquier parte: pantalla completa (Esc la cierra, como hace el navegador)
+document.addEventListener("dblclick",e=>{if(e.target.closest&&e.target.closest("button,a,input,select,textarea"))return;const d=document,el=d.documentElement;try{const sel=getSelection();sel&&sel.removeAllRanges()}catch(_){}
+const fs=d.fullscreenElement||d.webkitFullscreenElement;try{if(!fs){const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(()=>{})}else{const r=(d.exitFullscreen||d.webkitExitFullscreen).call(d);if(r&&r.catch)r.catch(()=>{})}}catch(_){}});
+
 const Z={A:{t:"Zona A · Entorno del Lago",p:85,d:"Césped, merenderos y mucho tránsito de personas, perros y bicicletas. Agua con aves ornamentales e invasoras.",l:["Toma de datos del gradiente con todas las técnicas.","Estación de invasoras: nidos de cotorra argentina, galápagos de Florida y gansos del Nilo.","Estación de erosión: regueros en la senda frente a una ladera con vegetación."]},
 B:{t:"Zona B · Pradera o pinar",p:50,d:"Uso recreativo moderado, caminos marcados y vegetación parcialmente alterada. Aquí se almuerza.",l:["Toma de datos del gradiente con las mismas técnicas.","Observación libre de aves durante el traslado."]},
 C:{t:"Zona C · Interior del encinar",p:15,d:"Encinar mediterráneo con matorral y poco tránsito. Es la zona de referencia.",l:["Toma de datos del gradiente y escucha de aves.","Erosión y lectura del paisaje con croquis.","Cierre con la red trófica de lana."]}};
